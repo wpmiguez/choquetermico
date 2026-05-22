@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choque Térmico – Climatização Inteligente</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice: #E8F7FF;
+    --sky: #BAEAFF;
+    --blue: #1AABDC;
+    --deep: #0076A8;
+    --navy: #003A52;
+    --orange: #FF6B1A;
+    --orange-light: #FF8C4A;
+    --white: #FFFFFF;
+    --gray: #F4F8FB;
+    --text: #1A2E3A;
+    --text-soft: #5A7A8A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--sky);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    box-shadow: 0 2px 24px rgba(26,171,220,.12);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--navy);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-logo .logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--blue), var(--deep));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: .9rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all .25s;
+    letter-spacing: .5px;
+  }
+  .nav-links a:hover { background: var(--sky); color: var(--deep); }
+  .nav-links a.active { background: var(--blue); color: white; }
+  .nav-cta {
+    background: var(--orange) !important;
+    color: white !important;
+    border-radius: 10px !important;
+    padding: 10px 20px !important;
+    box-shadow: 0 4px 14px rgba(255,107,26,.35);
+    transition: transform .2s, box-shadow .2s !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,26,.5) !important; background: var(--orange-light) !important; }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #003A52 0%, #005F82 40%, #1AABDC 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  #home::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(186,234,255,.18) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  #home::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,107,26,.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+
+  .hero-content {
+    max-width: 620px;
+    position: relative; z-index: 2;
+    animation: fadeUp .9s ease both;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,107,26,.25);
+    border: 1px solid var(--orange);
+    color: var(--orange-light);
+    font-size: .8rem; font-weight: 700; letter-spacing: 2px;
+    padding: 6px 16px; border-radius: 99px;
+    margin-bottom: 24px; text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: .95;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .hero-title .accent { color: var(--orange); }
+  .hero-title .sub { color: var(--sky); font-size: clamp(1.8rem,4vw,3rem); display:block; }
+  .hero-desc {
+    color: rgba(186,234,255,.85);
+    font-size: 1.1rem; line-height: 1.7;
+    margin: 24px 0 40px;
+    max-width: 500px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 12px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(255,107,26,.45);
+    transition: all .25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(255,107,26,.6); background: var(--orange-light); }
+  .btn-secondary {
+    background: rgba(255,255,255,.12);
+    border: 2px solid rgba(186,234,255,.5);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 12px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none; cursor: pointer;
+    transition: all .25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,.2); border-color: white; transform: translateY(-3px); }
+
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: min(420px, 40vw);
+    animation: float 5s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes float { 0%,100%{transform:translateY(-50%) translateX(0)} 50%{transform:translateY(calc(-50% - 18px)) translateX(6px)} }
+
+  .hero-ac-card {
+    background: rgba(255,255,255,.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(186,234,255,.3);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+  }
+  .ac-big-icon { font-size: 7rem; display:block; margin-bottom: 16px; filter: drop-shadow(0 8px 24px rgba(186,234,255,.4)); }
+  .ac-temp {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; color: white;
+    letter-spacing: 4px;
+  }
+  .ac-temp span { color: var(--orange); font-size: 2.5rem; }
+  .ac-label { color: var(--sky); font-size: .85rem; letter-spacing: 2px; text-transform:uppercase; margin-top: 4px; }
+  .ac-waves { display: flex; gap: 8px; justify-content: center; margin-top: 20px; }
+  .wave { width: 6px; border-radius: 3px; background: var(--sky); opacity: .7; }
+  .wave:nth-child(1) { height: 16px; animation: wave 1.2s ease-in-out infinite; }
+  .wave:nth-child(2) { height: 28px; animation: wave 1.2s ease-in-out infinite .15s; }
+  .wave:nth-child(3) { height: 20px; animation: wave 1.2s ease-in-out infinite .3s; }
+  .wave:nth-child(4) { height: 36px; animation: wave 1.2s ease-in-out infinite .45s; }
+  .wave:nth-child(5) { height: 22px; animation: wave 1.2s ease-in-out infinite .6s; }
+  @keyframes wave { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.6)} }
+
+  .hero-stats {
+    display: flex; gap: 0; margin-top: 56px;
+    position: relative; z-index: 2;
+  }
+  .stat {
+    text-align: center; padding: 20px 28px;
+    border-right: 1px solid rgba(186,234,255,.2);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--orange); }
+  .stat-label { color: rgba(186,234,255,.7); font-size: .78rem; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 90px 5%; }
+  .section-tag {
+    display: inline-block;
+    color: var(--blue);
+    font-weight: 700; font-size: .8rem; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.05;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .section-title .accent { color: var(--orange); }
+  .section-sub { color: var(--text-soft); font-size: 1.05rem; line-height: 1.7; max-width: 580px; }
+
+  /* ─── SERVICES ─── */
+  #servicos { background: var(--gray); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px; margin-top: 50px;
+  }
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 36px 30px;
+    border: 2px solid transparent;
+    transition: all .3s;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s;
+  }
+  .service-card:hover { border-color: var(--sky); box-shadow: 0 16px 48px rgba(26,171,220,.15); transform: translateY(-6px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--sky), var(--ice));
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; margin-bottom: 20px;
+    transition: transform .3s;
+  }
+  .service-card:hover .service-icon { transform: scale(1.1) rotate(-5deg); }
+  .service-title { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .service-desc { color: var(--text-soft); font-size: .9rem; line-height: 1.6; margin-bottom: 18px; }
+  .service-link {
+    color: var(--blue); font-weight: 700; font-size: .85rem;
+    text-decoration: none; display: flex; align-items: center; gap: 4px;
+    transition: gap .2s;
+  }
+  .service-link:hover { gap: 10px; color: var(--orange); }
+
+  /* ─── ORÇAMENTO ─── */
+  #orcamento { background: white; }
+  .orcamento-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    margin-top: 50px; align-items: start;
+  }
+  .orcamento-form {
+    background: var(--gray);
+    border-radius: 24px;
+    padding: 40px 36px;
+    border: 2px solid var(--sky);
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-weight: 600; font-size: .9rem; color: var(--navy); margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #DDE8EE;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: .95rem; color: var(--text);
+    background: white;
+    transition: border-color .25s, box-shadow .25s;
+    outline: none;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(26,171,220,.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .service-checkboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    background: white; border: 2px solid #DDE8EE;
+    border-radius: 10px; padding: 12px 14px; cursor: pointer;
+    transition: all .2s; font-size: .88rem; font-weight: 500;
+  }
+  .check-item:has(input:checked) { border-color: var(--blue); background: var(--ice); color: var(--deep); }
+  .check-item input { accent-color: var(--blue); width: 16px; height: 16px; }
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--blue), var(--deep));
+    color: white; border: none; cursor: pointer;
+    padding: 16px 24px; border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: .5px;
+    transition: all .25s;
+    box-shadow: 0 6px 20px rgba(26,171,220,.35);
+    margin-top: 10px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(26,171,220,.5); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .orcamento-info { padding-top: 10px; }
+  .info-card {
+    background: linear-gradient(135deg, var(--navy), var(--deep));
+    border-radius: 20px;
+    padding: 32px;
+    color: white; margin-bottom: 20px;
+    position: relative; overflow: hidden;
+  }
+  .info-card::after {
+    content: '❄';
+    position: absolute; right: 20px; bottom: -10px;
+    font-size: 6rem; opacity: .08;
+  }
+  .info-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: 10px; }
+  .info-card p { font-size: .9rem; line-height: 1.7; opacity: .85; }
+  .info-features { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .info-features li { display: flex; align-items: center; gap: 10px; font-size: .9rem; opacity: .9; }
+  .info-features li::before { content: '✓'; color: var(--orange-light); font-weight: 800; }
+
+  /* ─── HISTÓRIA ─── */
+  #historia { background: linear-gradient(180deg, var(--ice) 0%, white 100%); }
+  .historia-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; margin-top: 50px; }
+  .historia-timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item { display: flex; gap: 20px; position: relative; }
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute; left: 19px; top: 48px; bottom: -12px;
+    width: 2px; background: linear-gradient(180deg, var(--blue), var(--sky));
+  }
+  .timeline-dot {
+    width: 40px; height: 40px; min-width: 40px;
+    background: linear-gradient(135deg, var(--blue), var(--deep));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: white; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(26,171,220,.35);
+    position: relative; z-index: 1;
+  }
+  .timeline-content { padding-bottom: 30px; }
+  .timeline-year { font-size: .75rem; font-weight: 700; color: var(--orange); letter-spacing: 2px; text-transform: uppercase; }
+  .timeline-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin: 4px 0; }
+  .timeline-text { font-size: .88rem; color: var(--text-soft); line-height: 1.6; }
+
+  .historia-text .big-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.2; color: var(--navy);
+    border-left: 5px solid var(--orange);
+    padding-left: 24px; margin: 30px 0;
+  }
+  .historia-text p { color: var(--text-soft); line-height: 1.8; margin-bottom: 16px; }
+  .founder-card {
+    display: flex; align-items: center; gap: 16px;
+    background: white; border: 2px solid var(--sky);
+    border-radius: 16px; padding: 20px 24px;
+    margin-top: 30px;
+  }
+  .founder-avatar {
+    width: 56px; height: 56px; min-width: 56px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    border-radius: 50%; font-size: 1.8rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .founder-name { font-weight: 700; color: var(--navy); font-size: 1rem; }
+  .founder-role { color: var(--text-soft); font-size: .82rem; }
+
+  /* ─── REVIEWS ─── */
+  #avaliacoes { background: var(--navy); }
+  #avaliacoes .section-title { color: white; }
+  #avaliacoes .section-tag { color: var(--orange-light); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 50px; }
+  .review-card {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(186,234,255,.15);
+    border-radius: 20px; padding: 28px;
+    transition: all .3s;
+    position: relative;
+  }
+  .review-card:hover { background: rgba(255,255,255,.12); transform: translateY(-4px); border-color: rgba(186,234,255,.3); }
+  .review-stars { color: #FFD700; font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 14px; }
+  .review-text { color: rgba(255,255,255,.82); font-size: .92rem; line-height: 1.7; margin-bottom: 20px; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--deep));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: white; font-weight: 700;
+  }
+  .author-name { color: white; font-weight: 600; font-size: .9rem; }
+  .author-city { color: rgba(186,234,255,.6); font-size: .78rem; }
+  .review-quote {
+    position: absolute; top: 20px; right: 20px;
+    font-size: 3rem; color: rgba(26,171,220,.2);
+    font-family: Georgia, serif; line-height: 1;
+  }
+
+  /* ─── HORÁRIO ─── */
+  #horario { background: var(--gray); }
+  .horario-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 50px; align-items: start; }
+  .horario-card {
+    background: white; border-radius: 20px;
+    border: 2px solid var(--sky);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(26,171,220,.1);
+  }
+  .horario-header {
+    background: linear-gradient(135deg, var(--deep), var(--navy));
+    padding: 24px 28px; color: white;
+  }
+  .horario-header h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 1px; }
+  .horario-header p { font-size: .85rem; opacity: .8; margin-top: 4px; }
+  .horario-list { padding: 10px 0; }
+  .horario-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--ice);
+  }
+  .horario-row:last-child { border-bottom: none; }
+  .horario-day { font-weight: 600; color: var(--navy); font-size: .9rem; }
+  .horario-time {
+    font-weight: 700; font-size: .88rem;
+    padding: 4px 12px; border-radius: 8px;
+  }
+  .open { background: #E8FAF0; color: #1A8C4E; }
+  .closed { background: #FEE8E8; color: #CC3333; }
+  .emergency { background: #FFF4E8; color: var(--orange); }
+
+  .contact-info-card {
+    background: white; border-radius: 20px;
+    border: 2px solid var(--sky);
+    padding: 32px;
+    box-shadow: 0 8px 32px rgba(26,171,220,.1);
+  }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 0; border-bottom: 1px solid var(--ice);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: var(--ice); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .contact-label { font-weight: 700; color: var(--navy); font-size: .9rem; margin-bottom: 4px; }
+  .contact-value { color: var(--text-soft); font-size: .88rem; }
+
+  /* ─── CONTATO ─── */
+  #contato { background: white; }
+  .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 50px; align-items: start; }
+  .contato-form { background: var(--gray); border-radius: 24px; padding: 40px 36px; border: 2px solid var(--sky); }
+  .contato-form h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--navy); margin-bottom: 6px; }
+  .contato-form p { color: var(--text-soft); font-size: .9rem; margin-bottom: 28px; }
+
+  /* ─── WHATSAPP BTN ─── */
+  .whatsapp-fab {
+    position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+    width: 62px; height: 62px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 28px rgba(37,211,102,.5);
+    text-decoration: none;
+    transition: all .3s;
+    animation: waBounce 2s ease-in-out infinite;
+  }
+  .whatsapp-fab:hover { transform: scale(1.15); box-shadow: 0 10px 40px rgba(37,211,102,.7); animation: none; }
+  @keyframes waBounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+  .whatsapp-fab svg { width: 34px; height: 34px; fill: white; }
+  .wa-tooltip {
+    position: absolute; right: 74px; top: 50%; transform: translateY(-50%);
+    background: var(--navy); color: white;
+    padding: 8px 14px; border-radius: 10px;
+    font-size: .82rem; font-weight: 600; white-space: nowrap;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s;
+  }
+  .wa-tooltip::after {
+    content: '';
+    position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+    border: 6px solid transparent; border-left-color: var(--navy);
+  }
+  .whatsapp-fab:hover .wa-tooltip { opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: rgba(186,234,255,.7);
+    padding: 50px 5% 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; margin-bottom: 40px; }
+  .footer-brand .nav-logo { color: white; margin-bottom: 14px; }
+  .footer-brand p { font-size: .88rem; line-height: 1.7; }
+  .footer-col h4 { color: white; font-weight: 700; font-size: .95rem; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a { color: rgba(186,234,255,.7); text-decoration: none; font-size: .88rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--orange-light); }
+  .footer-bottom { border-top: 1px solid rgba(186,234,255,.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: .82rem; }
+  .footer-bottom a { color: var(--orange-light); text-decoration: none; }
+
+  /* ─── SUCCESS MSG ─── */
+  .success-banner {
+    display: none;
+    background: linear-gradient(135deg, #1A8C4E, #25A660);
+    color: white; padding: 16px 24px; border-radius: 12px;
+    font-weight: 600; text-align: center; margin-top: 16px;
+    align-items: center; gap: 10px; justify-content: center;
+  }
+  .success-banner.show { display: flex; animation: fadeUp .4s ease both; }
+
+  @media(max-width: 900px) {
+    .hero-visual { display: none; }
+    .orcamento-wrap, .historia-wrap, .horario-wrap, .contato-grid { grid-template-columns: 1fr; gap: 30px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .service-checkboxes { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">❄</div>
+    Choque<span>Térmico</span>
+  </div>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#historia">Nossa História</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#horario">Horário</a>
+    <a href="#contato">Contato</a>
+    <a href="#orcamento" class="nav-cta">📋 Orçamento</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Climatização Profissional</div>
+    <h1 class="hero-title">
+      Choque<br>
+      <span class="accent">Térmico</span>
+      <span class="sub">Conforto que você<br>vai sentir.</span>
+    </h1>
+    <p class="hero-desc">Instalação, manutenção e projetos de climatização com tecnologia de ponta. Do residencial ao industrial — somos o choque que transforma seu ambiente.</p>
+    <div class="hero-btns">
+      <a href="#orcamento" class="btn-primary">📋 Quero um Orçamento</a>
+      <a href="#servicos" class="btn-secondary">Ver Serviços →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Anos de Mercado</div></div>
+      <div class="stat"><div class="stat-num">1.200+</div><div class="stat-label">Clientes Satisfeitos</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Garantia nos Serviços</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-ac-card">
+      <span class="ac-big-icon">🌬️</span>
+      <div class="ac-temp">21<span>°C</span></div>
+      <div class="ac-label">Temperatura Ideal</div>
+      <div class="ac-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div>
+    <span class="section-tag">⚙️ O que fazemos</span>
+    <h2 class="section-title">Nossos <span class="accent">Serviços</span></h2>
+    <p class="section-sub">Soluções completas em climatização para todos os tipos de ambiente, com equipe técnica certificada e materiais de primeira linha.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">❄️</div>
+      <div class="service-title">Instalação de Ar-condicionado</div>
+      <div class="service-desc">Instalação profissional de splits, multi-splits, VRF e janeleiros. Todos os modelos e marcas, com configuração e teste completo.</div>
+      <a href="#orcamento" class="service-link">Solicitar orçamento →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-title">Manutenção Preventiva</div>
+      <div class="service-desc">Limpeza, higienização e revisão periódica para manter seu equipamento funcionando com eficiência máxima e vida útil prolongada.</div>
+      <a href="#orcamento" class="service-link">Solicitar orçamento →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📐</div>
+      <div class="service-title">Projeto de Climatização</div>
+      <div class="service-desc">Dimensionamento técnico personalizado para ambientes comerciais, industriais e residenciais, com cálculo de carga térmica e layout de equipamentos.</div>
+      <a href="#orcamento" class="service-link">Solicitar orçamento →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-title">Soluções Elétricas</div>
+      <div class="service-desc">Instalação e adequação de circuitos elétricos dedicados, quadros de distribuição e aterramento para sistemas de climatização.</div>
+      <a href="#orcamento" class="service-link">Solicitar orçamento →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section id="orcamento">
+  <div>
+    <span class="section-tag">📋 Rápido e gratuito</span>
+    <h2 class="section-title">Faça seu <span class="accent">Orçamento</span></h2>
+    <p class="section-sub">Preencha o formulário e nossa equipe entra em contato em até 2 horas com a melhor proposta para você.</p>
+  </div>
+  <div class="orcamento-wrap">
+    <div class="orcamento-form">
+      <div class="form-group">
+        <label>Seu nome completo</label>
+        <input type="text" id="orc-nome" placeholder="Ex: João Silva">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp / Telefone</label>
+        <input type="tel" id="orc-tel" placeholder="(71) 9 0000-0000">
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="orc-email" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Tipo de Ambiente</label>
+        <select id="orc-ambiente">
+          <option value="">Selecione o ambiente...</option>
+          <option>Residencial – Apartamento</option>
+          <option>Residencial – Casa</option>
+          <option>Comercial – Escritório</option>
+          <option>Comercial – Loja / Sala</option>
+          <option>Industrial / Galpão</option>
+          <option>Clínica / Hospital</option>
+          <option>Server Room / TI</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Serviço desejado (pode marcar mais de um)</label>
+        <div class="service-checkboxes">
+          <label class="check-item"><input type="checkbox"> Instalação de Ar-condicionado</label>
+          <label class="check-item"><input type="checkbox"> Manutenção Preventiva</label>
+          <label class="check-item"><input type="checkbox"> Projeto de Climatização</label>
+          <label class="check-item"><input type="checkbox"> Soluções Elétricas</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Detalhes adicionais</label>
+        <textarea id="orc-obs" placeholder="Descreva o espaço, potência do aparelho, urgência ou qualquer detalhe relevante..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitOrcamento()">🚀 Enviar meu Orçamento Agora</button>
+      <div class="success-banner" id="orc-success">✅ Orçamento enviado! Entraremos em contato em até 2 horas.</div>
+    </div>
+    <div class="orcamento-info">
+      <div class="info-card">
+        <h3>Por que escolher a Choque Térmico?</h3>
+        <p>Nossa equipe técnica certificada garante instalações perfeitas e manutenções que dobram a vida útil do seu equipamento.</p>
+        <ul class="info-features">
+          <li>Técnicos certificados pelos fabricantes</li>
+          <li>Garantia de 12 meses em todos os serviços</li>
+          <li>Resposta em até 2 horas no orçamento</li>
+          <li>Atendimento 24h para emergências</li>
+          <li>Parcelas sem juros disponíveis</li>
+          <li>Nota fiscal garantida em todos os serviços</li>
+        </ul>
+      </div>
+      <div style="background: var(--ice); border: 2px solid var(--sky); border-radius: 16px; padding: 24px;">
+        <div style="font-size: 2.5rem; margin-bottom: 8px;">💬</div>
+        <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Prefere pelo WhatsApp?</div>
+        <div style="color:var(--text-soft); font-size:.88rem; margin-bottom:16px;">Fale diretamente com nossa equipe agora mesmo!</div>
+        <a href="https://wa.me/5571999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20orçamento." target="_blank" class="btn-primary" style="text-decoration:none; display:inline-flex; font-size:.9rem; padding:12px 22px;">
+          📲 Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section id="historia">
+  <div>
+    <span class="section-tag">🏆 Quem somos</span>
+    <h2 class="section-title">Nossa <span class="accent">História</span></h2>
+  </div>
+  <div class="historia-wrap">
+    <div class="historia-timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">🔥</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2016 · O começo</div>
+          <div class="timeline-title">Um sonho quente numa garagem fria</div>
+          <div class="timeline-text">Carlos Menezes, técnico em eletrônica com 10 anos de experiência, decidiu apostar tudo e abrir a Choque Térmico numa pequena garagem em Salvador. Com uma caixa de ferramentas, um carro usado e muito suor, o primeiro contrato foi assinado numa padaria do bairro.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">💡</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2018 · A virada</div>
+          <div class="timeline-title">O projeto que mudou tudo</div>
+          <div class="timeline-text">Um shopping center apostou na Choque Térmico para um projeto de climatização de 3.000m². Em 22 dias, a equipe entregou o projeto 4 dias antes do prazo — e a fama começou a se espalhar.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">🚀</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2020 · Crescimento</div>
+          <div class="timeline-title">Equipe de 3 para 15 técnicos</div>
+          <div class="timeline-text">Em plena pandemia, enquanto o mundo parava, a Choque Térmico dobrou de tamanho. A demanda por climatização de clínicas, hospitais e home offices disparou — e a empresa estava pronta para atender.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">⭐</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2024 · Hoje</div>
+          <div class="timeline-title">Mais de 1.200 clientes satisfeitos</div>
+          <div class="timeline-text">Hoje somos referência em climatização na Bahia, com projetos residenciais, comerciais e industriais. Cada instalação é feita com a mesma dedicação do primeiro dia.</div>
+        </div>
+      </div>
+    </div>
+    <div class="historia-text">
+      <div class="big-quote">"O frio certo, na hora certa, muda tudo."</div>
+      <p>A Choque Térmico nasceu de uma crença simples: <strong>climatização de qualidade não é luxo, é necessidade</strong>. No calor extremo da Bahia, onde as temperaturas batem 40°C no verão, um ambiente bem climatizado é a diferença entre produtividade e estresse, entre saúde e desconforto.</p>
+      <p>Cada projeto é encarado como único. Não existe fórmula pronta — existe escuta ativa, planejamento cuidadoso e execução impecável. Nossos técnicos não são apenas instaladores; são consultores de conforto ambiental.</p>
+      <p>Mais de 8 anos depois, a garagem virou sede própria, o carro usado virou frota, e o sonho virou o conforto de mais de 1.200 famílias e empresas em toda a Bahia.</p>
+      <div class="founder-card">
+        <div class="founder-avatar">👨‍🔧</div>
+        <div>
+          <div class="founder-name">Carlos Menezes</div>
+          <div class="founder-role">Fundador & Diretor Técnico · Choque Térmico</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section id="avaliacoes">
+  <span class="section-tag">⭐ Avaliações reais</span>
+  <h2 class="section-title">O que nossos <span class="accent" style="color:var(--orange-light)">clientes</span> dizem</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Serviço simplesmente impecável! Instalaram dois splits no meu apartamento em menos de 3 horas. Organização perfeita, zero sujeira e os técnicos foram super educados. Nota 10!</div>
+      <div class="review-author">
+        <div class="author-avatar">A</div>
+        <div><div class="author-name">Amanda Ferreira</div><div class="author-city">Salvador, BA</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Contratei a Choque Térmico para a manutenção do meu estabelecimento e não me arrependo. Pontuais, profissionais e o preço foi justo. O ar-condicionado está funcionando como novo!</div>
+      <div class="review-author">
+        <div class="author-avatar">R</div>
+        <div><div class="author-name">Ricardo Andrade</div><div class="author-city">Lauro de Freitas, BA</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Fizeram o projeto completo de climatização da minha clínica. Entregaram no prazo, dentro do orçamento e com qualidade de sobra. Recomendo sem hesitar para empresas e residências.</div>
+      <div class="review-author">
+        <div class="author-avatar">D</div>
+        <div><div class="author-name">Dra. Patrícia Lima</div><div class="author-city">Feira de Santana, BA</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Equipe super qualificada! Resolveram um problema elétrico que outros técnicos não conseguiram identificar. Transparentes no diagnóstico e rápidos na solução. Virei cliente fiel!</div>
+      <div class="review-author">
+        <div class="author-avatar">M</div>
+        <div><div class="author-name">Marcos Oliveira</div><div class="author-city">Camaçari, BA</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Já é a terceira vez que uso o serviço e a qualidade só melhora. Instalação limpa, garantia cumprida, atendimento pós-venda excelente. Não troco a Choque Térmico por nenhuma outra.</div>
+      <div class="review-author">
+        <div class="author-avatar">J</div>
+        <div><div class="author-name">Juliana Costa</div><div class="author-city">Salvador, BA</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">Orçamento rápido, preço honesto e instalação primorosa. Meu escritório ficou com um conforto térmico que jamais tivemos. A equipe é super atenciosa e explicou tudo com clareza.</div>
+      <div class="review-author">
+        <div class="author-avatar">F</div>
+        <div><div class="author-name">Felipe Santos</div><div class="author-city">Santo Antônio de Jesus, BA</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIO -->
+<section id="horario">
+  <span class="section-tag">🕐 Disponibilidade</span>
+  <h2 class="section-title">Horário de <span class="accent">Funcionamento</span></h2>
+  <p class="section-sub">Estamos disponíveis na maior parte da semana. Para emergências, temos atendimento 24 horas.</p>
+  <div class="horario-wrap">
+    <div class="horario-card">
+      <div class="horario-header">
+        <h3>📅 Nossa Agenda Semanal</h3>
+        <p>Agendamentos com antecedência garantem melhor atendimento</p>
+      </div>
+      <div class="horario-list">
+        <div class="horario-row"><span class="horario-day">Segunda-feira</span><span class="horario-time open">08:00 – 18:00</span></div>
+        <div class="horario-row"><span class="horario-day">Terça-feira</span><span class="horario-time open">08:00 – 18:00</span></div>
+        <div class="horario-row"><span class="horario-day">Quarta-feira</span><span class="horario-time open">08:00 – 18:00</span></div>
+        <div class="horario-row"><span class="horario-day">Quinta-feira</span><span class="horario-time open">08:00 – 18:00</span></div>
+        <div class="horario-row"><span class="horario-day">Sexta-feira</span><span class="horario-time open">08:00 – 17:00</span></div>
+        <div class="horario-row"><span class="horario-day">Sábado</span><span class="horario-time open">08:00 – 12:00</span></div>
+        <div class="horario-row"><span class="horario-day">Domingo</span><span class="horario-time closed">Fechado</span></div>
+        <div class="horario-row"><span class="horario-day">Emergências 24h</span><span class="horario-time emergency">Via WhatsApp</span></div>
+      </div>
+    </div>
+    <div class="contact-info-card">
+      <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--navy);margin-bottom:20px;">📞 Fale Conosco</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div><div class="contact-label">WhatsApp</div><div class="contact-value">(71) 9 9999-9999</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><div class="contact-label">Telefone Fixo</div><div class="contact-value">(71) 3333-4444</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div><div class="contact-label">E-mail</div><div class="contact-value">contato@choquetermico.com.br</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-label">Endereço</div><div class="contact-value">Rua do Clima, 247 – Pituba<br>Salvador – BA, 41820-000</div></div>
+      </div>
+      <div class="contact-item" style="border:none">
+        <div class="contact-icon">🗺️</div>
+        <div><div class="contact-label">Área de Atendimento</div><div class="contact-value">Salvador e Região Metropolitana<br>Interior da Bahia (mediante consulta)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <span class="section-tag">✉️ Envie uma mensagem</span>
+  <h2 class="section-title">Entre em <span class="accent">Contato</span></h2>
+  <div class="contato-grid">
+    <div class="contato-form">
+      <h3>Manda uma mensagem</h3>
+      <p>Dúvidas, parcerias ou feedback — estamos aqui para ouvir.</p>
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" id="ct-nome" placeholder="Seu nome">
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" id="ct-email" placeholder="seu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Assunto</label>
+        <select>
+          <option>Dúvida sobre serviços</option>
+          <option>Reclamação / Sugestão</option>
+          <option>Parceria comercial</option>
+          <option>Outros</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea placeholder="Escreva sua mensagem aqui..." style="min-height:130px"></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitContato()">📨 Enviar Mensagem</button>
+      <div class="success-banner" id="ct-success">✅ Mensagem enviada! Responderemos em até 24 horas.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px;padding-top:10px;">
+      <div style="background:linear-gradient(135deg,var(--blue),var(--deep));border-radius:20px;padding:32px;color:white;position:relative;overflow:hidden;">
+        <div style="position:absolute;right:-10px;bottom:-20px;font-size:7rem;opacity:.1;">❄</div>
+        <div style="font-size:2.5rem;margin-bottom:12px;">💬</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;margin-bottom:8px;">Resposta Rápida?</h3>
+        <p style="opacity:.85;font-size:.9rem;line-height:1.7;margin-bottom:20px;">Nosso time responde pelo WhatsApp em minutos. É a forma mais rápida de tirar suas dúvidas e solicitar visitas técnicas.</p>
+        <a href="https://wa.me/5571999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações." target="_blank" style="background:white;color:var(--deep);padding:12px 24px;border-radius:10px;font-weight:700;text-decoration:none;font-size:.9rem;display:inline-flex;align-items:center;gap:8px;">📲 WhatsApp agora</a>
+      </div>
+      <div style="background:var(--ice);border:2px solid var(--sky);border-radius:16px;padding:28px;">
+        <div style="font-size:2rem;margin-bottom:10px;">🤝</div>
+        <div style="font-weight:700;color:var(--navy);font-size:1.05rem;margin-bottom:8px;">Seja um Parceiro</div>
+        <div style="color:var(--text-soft);font-size:.88rem;line-height:1.6;">Construtoras, imobiliárias e síndicos têm condições especiais. Fale conosco e descubra as vantagens de ter a Choque Térmico como parceira.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="logo-icon">❄</div>
+        Choque<span>Térmico</span>
+      </div>
+      <p>Especialistas em climatização na Bahia desde 2016. Conforto, tecnologia e excelência em cada projeto.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#orcamento">Instalação de Ar-condicionado</a></li>
+        <li><a href="#orcamento">Manutenção Preventiva</a></li>
+        <li><a href="#orcamento">Projeto de Climatização</a></li>
+        <li><a href="#orcamento">Soluções Elétricas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Links Rápidos</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#historia">Nossa História</a></li>
+        <li><a href="#avaliacoes">Avaliações</a></li>
+        <li><a href="#horario">Horário</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Choque Térmico Climatização. Todos os direitos reservados.</span>
+    <span>Feito com ❤️ em Salvador, Bahia</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a class="whatsapp-fab" href="https://wa.me/5571999999999?text=Olá!%20Vim%20pelo%20site%20da%20Choque%20Térmico%20e%20gostaria%20de%20um%20orçamento." target="_blank" aria-label="WhatsApp">
+  <div class="wa-tooltip">Falar no WhatsApp</div>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Smooth active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  function submitOrcamento() {
+    const nome = document.getElementById('orc-nome').value;
+    const tel = document.getElementById('orc-tel').value;
+    if (!nome || !tel) { alert('Por favor, preencha seu nome e WhatsApp!'); return; }
+    const banner = document.getElementById('orc-success');
+    banner.classList.add('show');
+    setTimeout(() => banner.classList.remove('show'), 5000);
+  }
+
+  function submitContato() {
+    const nome = document.getElementById('ct-nome').value;
+    const email = document.getElementById('ct-email').value;
+    if (!nome || !email) { alert('Por favor, preencha nome e e-mail!'); return; }
+    const banner = document.getElementById('ct-success');
+    banner.classList.add('show');
+    setTimeout(() => banner.classList.remove('show'), 5000);
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.service-card, .review-card, .timeline-item').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(30px)'; el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
